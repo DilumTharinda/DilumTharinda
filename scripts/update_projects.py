@@ -11,14 +11,16 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "DilumTharinda")
 MAX_PROJECTS = int(os.environ.get("MAX_PROJECTS", "6"))
 README_PATH = Path(__file__).resolve().parent.parent / "README.md"
-TOP_LANGS_SVG_PATH = Path(__file__).resolve().parent.parent / "assets" / "top-langs.svg"
+ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+TOP_LANGS_SVG_PATH = ASSETS_DIR / "top-langs.svg"
+GITHUB_STATS_SVG_PATH = ASSETS_DIR / "github-stats.svg"
 
 LANGUAGE_COLORS = {
     "TypeScript": "#3178c6",
@@ -43,6 +45,55 @@ LANGUAGE_COLORS = {
 
 START_MARKER = "<!-- PROJECTS:START -->"
 END_MARKER = "<!-- PROJECTS:END -->"
+TECH_START_MARKER = "<!-- TECHSTACK:START -->"
+TECH_END_MARKER = "<!-- TECHSTACK:END -->"
+
+# Core DevOps/Cloud/IoT tools always shown in Tech Stack alongside auto-detected repo languages
+CORE_TECH_ICONS = [
+    "aws",
+    "gcp",
+    "kubernetes",
+    "docker",
+    "linux",
+    "bash",
+    "githubactions",
+]
+
+LANGUAGE_TO_SKILLICON = {
+    "TypeScript": "ts",
+    "JavaScript": "js",
+    "React": "react",
+    "Python": "python",
+    "Django": "django",
+    "Java": "java",
+    "Kotlin": "kotlin",
+    "C++": "cpp",
+    "C": "c",
+    "HTML": "html",
+    "CSS": "css",
+    "Dockerfile": "docker",
+    "Shell": "bash",
+    "PHP": "php",
+    "Go": "go",
+    "Rust": "rust",
+    "Dart": "dart",
+    "Vue": "vue",
+}
+
+FRAMEWORK_KEYWORDS_TO_SKILLICON = {
+    "react": "react",
+    "node": "nodejs",
+    "express": "nodejs",
+    "django": "django",
+    "tailwind": "tailwind",
+    "mysql": "mysql",
+    "postgres": "postgres",
+    "supabase": "supabase",
+    "arduino": "arduino",
+    "stm32": "arduino",
+    "iot": "arduino",
+    "vercel": "vercel",
+}
 
 IGNORE_REPOS = {
     "DilumTharinda",
@@ -76,6 +127,22 @@ def api_get(url: str) -> Any:
         headers["Authorization"] = f"Bearer {token}"
 
     req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def api_graphql(query: str, variables: dict[str, Any]) -> Any:
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        return None
+    payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+        "User-Agent": f"{USERNAME}-profile-updater",
+    }
+    req = urllib.request.Request("https://api.github.com/graphql", data=payload, headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=15) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -216,7 +283,7 @@ def render_top_langs_svg(lang_totals: dict[str, int], max_langs: int = 8) -> str
     )
 
 
-def update_top_langs_svg(repos: list[dict[str, Any]]) -> bool:
+def update_top_langs_svg(repos: list[dict[str, Any]]) -> dict[str, int]:
     lang_totals: dict[str, int] = {}
     for repo in repos:
         if repo.get("fork") or repo.get("archived"):
@@ -228,15 +295,212 @@ def update_top_langs_svg(repos: list[dict[str, Any]]) -> bool:
     svg = render_top_langs_svg(lang_totals)
     if not svg:
         print("No language data found; skipping top-langs.svg update.", file=sys.stderr)
-        return False
+        return lang_totals
 
     TOP_LANGS_SVG_PATH.parent.mkdir(parents=True, exist_ok=True)
     if TOP_LANGS_SVG_PATH.exists() and TOP_LANGS_SVG_PATH.read_text(encoding="utf-8") == svg:
         print("assets/top-langs.svg is already up to date.")
-        return False
+        return lang_totals
 
     TOP_LANGS_SVG_PATH.write_text(svg, encoding="utf-8")
     print("Updated assets/top-langs.svg.")
+    return lang_totals
+
+
+def compute_rank(commits: int, prs: int, issues: int, stars: int, contributed: int) -> tuple[str, float]:
+    score = commits * 0.4 + prs * 1.5 + issues * 1.0 + stars * 3.0 + contributed * 5.0
+    if score >= 1200:
+        return "S", 0.92
+    if score >= 850:
+        return "A+", 0.85
+    if score >= 600:
+        return "A", 0.78
+    if score >= 400:
+        return "B+", 0.70
+    if score >= 200:
+        return "B", 0.62
+    return "C", 0.48
+
+
+def render_github_stats_svg(
+    display_name: str,
+    year: int,
+    stars: int,
+    commits: int,
+    prs: int,
+    issues: int,
+    contributed: int,
+) -> str:
+    rank_label, progress = compute_rank(commits, prs, issues, stars, contributed)
+    title = html.escape(f"{display_name.strip()}'s GitHub Stats")
+    radius = 40
+    circumference = 2 * 3.14159265 * radius
+    dash_offset = circumference * (1 - progress)
+
+    rows = [
+        (
+            "Total Stars Earned:",
+            f"{stars:,}",
+            '<path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z" fill="#abd200"/>',
+        ),
+        (
+            f"Total Commits ({year}):",
+            f"{commits:,}",
+            '<path d="M1.643 3.143L.427 1.927A.25.25 0 000 2.104V5.75c0 .138.112.25.25.25h3.646a.25.25 0 00.177-.427L2.715 4.215a6.5 6.5 0 11-1.18 4.458.75.75 0 10-1.493.154 8.001 8.001 0 101.6-5.684zM7.75 4a.75.75 0 01.75.75v2.992l2.028.812a.75.75 0 01-.557 1.392l-2.5-1A.75.75 0 017 8.25v-3.5A.75.75 0 017.75 4z" fill="#abd200"/>',
+        ),
+        (
+            "Total PRs:",
+            f"{prs:,}",
+            '<path d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z" fill="#abd200"/>',
+        ),
+        (
+            "Total Issues:",
+            f"{issues:,}",
+            '<path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm9 3a1 1 0 11-2 0 1 1 0 012 0zm-.25-6.25a.75.75 0 00-1.5 0v3.5a.75.75 0 001.5 0v-3.5z" fill="#abd200"/>',
+        ),
+        (
+            f"Contributed to ({year}):",
+            f"{contributed:,}",
+            '<path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z" fill="#abd200"/>',
+        ),
+    ]
+
+    row_svgs = []
+    for idx, (label, value, icon_path) in enumerate(rows):
+        y = 66 + idx * 25
+        row_svgs.append(
+            f'  <g transform="translate(25, {y})">\n'
+            f'    <svg x="0" y="-13" width="16" height="16" viewBox="0 0 16 16">{icon_path}</svg>\n'
+            f'    <text x="25" y="0" class="stat">{html.escape(label)}</text>\n'
+            f'    <text x="225" y="0" class="stat bold">{html.escape(value)}</text>\n'
+            f'  </g>'
+        )
+
+    return (
+        '<svg width="467" height="195" viewBox="0 0 467 195" fill="none" '
+        'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Stats">\n'
+        '  <style>\n'
+        "    .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #abd200; }\n"
+        "    .stat { font: 600 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: #68b587; }\n"
+        "    .bold { font-weight: 700; }\n"
+        "    .rank-text { font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #68b587; }\n"
+        '  </style>\n'
+        '  <rect x="0.5" y="0.5" rx="4.5" width="466" height="194" fill="#0a0f0b" />\n'
+        f'  <text x="25" y="36" class="header">{title}</text>\n'
+        + "\n".join(row_svgs)
+        + '\n  <g transform="translate(390, 108)">\n'
+        f'    <circle cx="0" cy="0" r="{radius}" stroke="#abd200" stroke-opacity="0.2" stroke-width="6" fill="none" />\n'
+        f'    <circle cx="0" cy="0" r="{radius}" stroke="#abd200" stroke-width="6" stroke-linecap="round" '
+        f'stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{dash_offset:.2f}" '
+        'transform="rotate(-90)" fill="none" />\n'
+        f'    <text x="0" y="8" text-anchor="middle" class="rank-text">{html.escape(rank_label)}</text>\n'
+        '  </g>\n'
+        '</svg>\n'
+    )
+
+
+def update_github_stats_svg(repos: list[dict[str, Any]]) -> bool:
+    now = datetime.now(timezone.utc)
+    year = now.year
+    query = """
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        name
+        pullRequests(first: 1) { totalCount }
+        issues(first: 1) { totalCount }
+        contributionsCollection(from: $from, to: $to) {
+          totalCommitContributions
+          restrictedContributionsCount
+          totalRepositoriesWithContributedCommits
+        }
+        repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
+          totalCount
+        }
+      }
+    }
+    """
+    resp = api_graphql(
+        query,
+        {
+            "login": USERNAME,
+            "from": f"{year}-01-01T00:00:00Z",
+            "to": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        },
+    )
+    if not resp or "data" not in resp or not resp["data"].get("user"):
+        print("Skipping github-stats.svg update (GITHUB_TOKEN required for GraphQL).")
+        return False
+
+    user = resp["data"]["user"]
+    display_name = (user.get("name") or USERNAME).strip()
+    stars = sum(int(r.get("stargazers_count", 0)) for r in repos if not r.get("fork"))
+    cc = user.get("contributionsCollection") or {}
+    commits = int(cc.get("totalCommitContributions", 0)) + int(cc.get("restrictedContributionsCount", 0))
+    prs = int((user.get("pullRequests") or {}).get("totalCount", 0))
+    issues = int((user.get("issues") or {}).get("totalCount", 0))
+    contributed = int(
+        cc.get("totalRepositoriesWithContributedCommits")
+        or (user.get("repositoriesContributedTo") or {}).get("totalCount", 0)
+    )
+
+    svg = render_github_stats_svg(display_name, year, stars, commits, prs, issues, contributed)
+    GITHUB_STATS_SVG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if GITHUB_STATS_SVG_PATH.exists() and GITHUB_STATS_SVG_PATH.read_text(encoding="utf-8") == svg:
+        print("assets/github-stats.svg is already up to date.")
+        return False
+
+    GITHUB_STATS_SVG_PATH.write_text(svg, encoding="utf-8")
+    print(f"Updated assets/github-stats.svg for {year}.")
+    return True
+
+
+def build_tech_stack_icons(repos: list[dict[str, Any]], lang_totals: dict[str, int]) -> list[str]:
+    icons: list[str] = list(CORE_TECH_ICONS)
+    seen = set(icons)
+
+    def add_icon(slug: str) -> None:
+        if slug not in seen:
+            seen.add(slug)
+            icons.append(slug)
+
+    for lang, _ in sorted(lang_totals.items(), key=lambda kv: kv[1], reverse=True):
+        slug = LANGUAGE_TO_SKILLICON.get(lang)
+        if slug:
+            add_icon(slug)
+
+    combined_text = " ".join(
+        f"{r.get('name', '')} {r.get('description') or ''} {' '.join(r.get('topics') or [])}"
+        for r in repos
+        if not r.get("fork")
+    ).lower()
+    for keyword, slug in FRAMEWORK_KEYWORDS_TO_SKILLICON.items():
+        if keyword in combined_text:
+            add_icon(slug)
+
+    return icons[:18]
+
+
+def update_tech_stack_readme(icons: list[str]) -> bool:
+    if not icons:
+        return False
+    content = README_PATH.read_text(encoding="utf-8")
+    pattern = re.compile(
+        rf"{re.escape(TECH_START_MARKER)}.*?{re.escape(TECH_END_MARKER)}",
+        flags=re.DOTALL,
+    )
+    if not pattern.search(content):
+        return False
+
+    icon_list = ",".join(icons)
+    img_tag = f'<img src="https://skillicons.dev/icons?i={icon_list}&perline=6" alt="Tech Stack" />'
+    replacement = f"{TECH_START_MARKER}\n      {img_tag}\n      {TECH_END_MARKER}"
+    updated = pattern.sub(replacement, content, count=1)
+    if updated == content:
+        print("Tech Stack in README.md is already up to date.")
+        return False
+
+    README_PATH.write_text(updated, encoding="utf-8")
+    print("Updated Tech Stack in README.md.")
     return True
 
 
@@ -401,7 +665,11 @@ def main() -> None:
         sys.exit(1)
     table_html = render_table(projects)
     update_readme(table_html)
-    update_top_langs_svg(repos)
+    lang_totals = update_top_langs_svg(repos)
+    update_github_stats_svg(repos)
+    if lang_totals:
+        icons = build_tech_stack_icons(repos, lang_totals)
+        update_tech_stack_readme(icons)
 
 
 if __name__ == "__main__":

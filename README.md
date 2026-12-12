@@ -27,7 +27,9 @@
     </td>
     <td width="45%" valign="top" align="center">
       <h2><img src="https://api.iconify.design/lucide/layers.svg?color=%2338ef7d" width="22" height="22" alt="" /> Tech Stack</h2>
+      <!-- TECHSTACK:START -->
       <img src="https://skillicons.dev/icons?i=aws,gcp,kubernetes,docker,linux,bash,githubactions,react,ts,nodejs,python,django,java,kotlin,mysql,postgres,supabase,arduino&perline=6" alt="Tech Stack" />
+      <!-- TECHSTACK:END -->
     </td>
   </tr>
 </table>
@@ -83,7 +85,7 @@
 
 <p align="center">
   <a href="https://github.com/DilumTharinda">
-    <img src="https://github-readme-stats.vercel.app/api?username=DilumTharinda&show_icons=true&theme=merko&hide_border=true&commits_year=2026&custom_title=Dilum%20Tharinda%27s%20GitHub%20Stats" alt="GitHub Stats" height="175" />
+    <img src="./assets/github-stats.svg" alt="GitHub Stats" height="175" />
   </a>
   <a href="https://github.com/DilumTharinda">
     <img src="./assets/top-langs.svg" alt="Top Languages" height="175" />
