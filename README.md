@@ -83,7 +83,7 @@
 
 <p align="center">
   <a href="https://github.com/DilumTharinda">
-    <img src="https://github-readme-stats.vercel.app/api?username=DilumTharinda&show_icons=true&theme=merko&hide_border=true" alt="GitHub Stats" height="175" />
+    <img src="https://github-readme-stats.vercel.app/api?username=DilumTharinda&show_icons=true&theme=merko&hide_border=true&commits_year=2026&custom_title=Dilum%20Tharinda%27s%20GitHub%20Stats" alt="GitHub Stats" height="175" />
   </a>
   <a href="https://github.com/DilumTharinda">
     <img src="./assets/top-langs.svg" alt="Top Languages" height="175" />
