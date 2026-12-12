@@ -1,0 +1,55 @@
+<svg width="350" height="195" viewBox="0 0 350 195" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages">
+  <style>
+    .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #abd200; }
+    .lang-name { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #68b587; }
+  </style>
+  <rect x="0.5" y="0.5" rx="4.5" width="349" height="194" fill="#0a0f0b" />
+  <text x="25" y="36" class="header">Most Used Languages</text>
+  <defs>
+    <clipPath id="progress-clip"><rect x="0" y="0" width="300" height="8" rx="4" /></clipPath>
+  </defs>
+  <g transform="translate(25, 55)" clip-path="url(#progress-clip)">
+      <rect x="0.00" y="0" width="139.65" height="8" fill="#f1e05a" />
+      <rect x="139.65" y="0" width="120.12" height="8" fill="#3178c6" />
+      <rect x="259.77" y="0" width="15.51" height="8" fill="#b07219" />
+      <rect x="275.28" y="0" width="12.12" height="8" fill="#663399" />
+      <rect x="287.40" y="0" width="6.42" height="8" fill="#f34b7d" />
+      <rect x="293.82" y="0" width="2.37" height="8" fill="#555555" />
+      <rect x="296.19" y="0" width="1.92" height="8" fill="#e34c26" />
+      <rect x="298.11" y="0" width="1.89" height="8" fill="#A97BFF" />
+  </g>
+  <g>
+    <g transform="translate(25, 88)">
+      <circle cx="5" cy="-4" r="5" fill="#f1e05a" />
+      <text x="16" y="0" class="lang-name">JavaScript 46.55%</text>
+    </g>
+    <g transform="translate(25, 113)">
+      <circle cx="5" cy="-4" r="5" fill="#3178c6" />
+      <text x="16" y="0" class="lang-name">TypeScript 40.04%</text>
+    </g>
+    <g transform="translate(25, 138)">
+      <circle cx="5" cy="-4" r="5" fill="#b07219" />
+      <text x="16" y="0" class="lang-name">Java 5.17%</text>
+    </g>
+    <g transform="translate(25, 163)">
+      <circle cx="5" cy="-4" r="5" fill="#663399" />
+      <text x="16" y="0" class="lang-name">CSS 4.04%</text>
+    </g>
+    <g transform="translate(180, 88)">
+      <circle cx="5" cy="-4" r="5" fill="#f34b7d" />
+      <text x="16" y="0" class="lang-name">C++ 2.14%</text>
+    </g>
+    <g transform="translate(180, 113)">
+      <circle cx="5" cy="-4" r="5" fill="#555555" />
+      <text x="16" y="0" class="lang-name">C 0.79%</text>
+    </g>
+    <g transform="translate(180, 138)">
+      <circle cx="5" cy="-4" r="5" fill="#e34c26" />
+      <text x="16" y="0" class="lang-name">HTML 0.64%</text>
+    </g>
+    <g transform="translate(180, 163)">
+      <circle cx="5" cy="-4" r="5" fill="#A97BFF" />
+      <text x="16" y="0" class="lang-name">Kotlin 0.63%</text>
+    </g>
+  </g>
+</svg>

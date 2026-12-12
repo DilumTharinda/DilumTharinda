@@ -20,19 +20,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sync Featured Projects in README
+      - name: Sync Featured Projects and Top Languages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_projects.py
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet README.md; then
-            echo "No changes to README.md"
+          if git diff --quiet README.md assets/top-langs.svg && [ -z "$(git ls-files --others --exclude-standard assets/top-langs.svg)" ]; then
+            echo "No changes to README.md or assets/top-langs.svg"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md
-            git commit -m "chore: auto-update active projects in README"
+            git add README.md assets/top-langs.svg
+            git commit -m "chore: auto-update active projects and top languages"
             git push
           fi

@@ -18,6 +18,28 @@ from typing import Any
 USERNAME = os.environ.get("GITHUB_USERNAME", "DilumTharinda")
 MAX_PROJECTS = int(os.environ.get("MAX_PROJECTS", "6"))
 README_PATH = Path(__file__).resolve().parent.parent / "README.md"
+TOP_LANGS_SVG_PATH = Path(__file__).resolve().parent.parent / "assets" / "top-langs.svg"
+
+LANGUAGE_COLORS = {
+    "TypeScript": "#3178c6",
+    "JavaScript": "#f1e05a",
+    "Java": "#b07219",
+    "CSS": "#663399",
+    "C++": "#f34b7d",
+    "C": "#555555",
+    "HTML": "#e34c26",
+    "Kotlin": "#A97BFF",
+    "Python": "#3572A5",
+    "Dockerfile": "#384d54",
+    "Shell": "#89e051",
+    "PHP": "#4F5D95",
+    "SCSS": "#c6538c",
+    "SQL": "#e38c00",
+    "Go": "#00ADD8",
+    "Rust": "#dea584",
+    "Dart": "#00B4AB",
+    "Vue": "#41b883",
+}
 
 START_MARKER = "<!-- PROJECTS:START -->"
 END_MARKER = "<!-- PROJECTS:END -->"
@@ -110,14 +132,112 @@ def fetch_readme_summary(repo_name: str) -> str:
     return ""
 
 
-def fetch_languages(repo_name: str, fallback_lang: str | None) -> list[str]:
+_LANGUAGES_CACHE: dict[str, dict[str, int]] = {}
+
+
+def fetch_languages_map(repo_name: str) -> dict[str, int]:
+    if repo_name in _LANGUAGES_CACHE:
+        return _LANGUAGES_CACHE[repo_name]
     try:
         langs = api_get(f"https://api.github.com/repos/{USERNAME}/{repo_name}/languages")
-        if isinstance(langs, dict) and langs:
-            return list(langs.keys())[:4]
+        if isinstance(langs, dict):
+            result = {k: int(v) for k, v in langs.items() if isinstance(v, (int, float)) and v > 0}
+            _LANGUAGES_CACHE[repo_name] = result
+            return result
     except (urllib.error.HTTPError, urllib.error.URLError):
         pass
+    _LANGUAGES_CACHE[repo_name] = {}
+    return {}
+
+
+def fetch_languages(repo_name: str, fallback_lang: str | None) -> list[str]:
+    langs = fetch_languages_map(repo_name)
+    if langs:
+        return list(langs.keys())[:4]
     return [fallback_lang] if fallback_lang else []
+
+
+def render_top_langs_svg(lang_totals: dict[str, int], max_langs: int = 8) -> str:
+    sorted_langs = sorted(lang_totals.items(), key=lambda kv: kv[1], reverse=True)[:max_langs]
+    total_bytes = sum(v for _, v in sorted_langs)
+    if total_bytes <= 0:
+        return ""
+
+    bar_width = 300.0
+    bar_x = 25.0
+    bar_y = 55.0
+    bar_height = 8.0
+
+    segments = []
+    cursor = 0.0
+    for lang, count in sorted_langs:
+        seg_w = (count / total_bytes) * bar_width
+        color = LANGUAGE_COLORS.get(lang, "#38ef7d")
+        segments.append(
+            f'      <rect x="{cursor:.2f}" y="0" width="{seg_w:.2f}" height="{bar_height:.0f}" fill="{color}" />'
+        )
+        cursor += seg_w
+
+    legend_items = []
+    for idx, (lang, count) in enumerate(sorted_langs):
+        col = idx // 4
+        row = idx % 4
+        x = 25 + col * 155
+        y = 88 + row * 25
+        pct = (count / total_bytes) * 100
+        color = LANGUAGE_COLORS.get(lang, "#38ef7d")
+        safe_lang = html.escape(lang)
+        legend_items.append(
+            f'    <g transform="translate({x}, {y})">\n'
+            f'      <circle cx="5" cy="-4" r="5" fill="{color}" />\n'
+            f'      <text x="16" y="0" class="lang-name">{safe_lang} {pct:.2f}%</text>\n'
+            f'    </g>'
+        )
+
+    return (
+        '<svg width="350" height="195" viewBox="0 0 350 195" fill="none" '
+        'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Most Used Languages">\n'
+        '  <style>\n'
+        "    .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #abd200; }\n"
+        "    .lang-name { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #68b587; }\n"
+        '  </style>\n'
+        '  <rect x="0.5" y="0.5" rx="4.5" width="349" height="194" fill="#0a0f0b" />\n'
+        '  <text x="25" y="36" class="header">Most Used Languages</text>\n'
+        '  <defs>\n'
+        f'    <clipPath id="progress-clip"><rect x="0" y="0" width="{bar_width:.0f}" height="{bar_height:.0f}" rx="4" /></clipPath>\n'
+        '  </defs>\n'
+        f'  <g transform="translate({bar_x:.0f}, {bar_y:.0f})" clip-path="url(#progress-clip)">\n'
+        + "\n".join(segments)
+        + "\n  </g>\n"
+        '  <g>\n'
+        + "\n".join(legend_items)
+        + "\n  </g>\n"
+        '</svg>\n'
+    )
+
+
+def update_top_langs_svg(repos: list[dict[str, Any]]) -> bool:
+    lang_totals: dict[str, int] = {}
+    for repo in repos:
+        if repo.get("fork") or repo.get("archived"):
+            continue
+        langs = fetch_languages_map(repo["name"])
+        for lang, count in langs.items():
+            lang_totals[lang] = lang_totals.get(lang, 0) + count
+
+    svg = render_top_langs_svg(lang_totals)
+    if not svg:
+        print("No language data found; skipping top-langs.svg update.", file=sys.stderr)
+        return False
+
+    TOP_LANGS_SVG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if TOP_LANGS_SVG_PATH.exists() and TOP_LANGS_SVG_PATH.read_text(encoding="utf-8") == svg:
+        print("assets/top-langs.svg is already up to date.")
+        return False
+
+    TOP_LANGS_SVG_PATH.write_text(svg, encoding="utf-8")
+    print("Updated assets/top-langs.svg.")
+    return True
 
 
 def pick_icon(repo_name: str, description: str, languages: list[str]) -> str:
@@ -212,10 +332,13 @@ def render_table(projects: list[dict[str, Any]]) -> str:
     return '<table align="center" width="100%">\n' + "\n".join(rows) + "\n</table>"
 
 
-def get_active_projects() -> list[dict[str, Any]]:
-    repos = api_get(
+def fetch_owner_repos() -> list[dict[str, Any]]:
+    return api_get(
         f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner&sort=pushed"
     )
+
+
+def get_active_projects(repos: list[dict[str, Any]]) -> list[dict[str, Any]]:
     filtered = [
         r
         for r in repos
@@ -271,12 +394,14 @@ def update_readme(projects_html: str) -> bool:
 
 
 def main() -> None:
-    projects = get_active_projects()
+    repos = fetch_owner_repos()
+    projects = get_active_projects(repos)
     if not projects:
         print("No active projects found; skipping update.", file=sys.stderr)
         sys.exit(1)
     table_html = render_table(projects)
     update_readme(table_html)
+    update_top_langs_svg(repos)
 
 
 if __name__ == "__main__":

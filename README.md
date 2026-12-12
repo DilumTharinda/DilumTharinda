@@ -83,10 +83,10 @@
 
 <p align="center">
   <a href="https://github.com/DilumTharinda">
-    <img src="https://github-readme-stats.vercel.app/api?username=DilumTharinda&show_icons=true&theme=merko&hide_border=true&include_all_commits=true" alt="GitHub Stats" height="175" />
+    <img src="https://github-readme-stats.vercel.app/api?username=DilumTharinda&show_icons=true&theme=merko&hide_border=true" alt="GitHub Stats" height="175" />
   </a>
   <a href="https://github.com/DilumTharinda">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=DilumTharinda&layout=compact&langs_count=8&theme=merko&hide_border=true" alt="Top Languages" height="175" />
+    <img src="./assets/top-langs.svg" alt="Top Languages" height="175" />
   </a>
 </p>
 
