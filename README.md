@@ -42,38 +42,38 @@
 <table align="center" width="100%">
   <tr>
     <td width="50%" valign="top">
+      <h3><img src="https://api.iconify.design/lucide/folder-git-2.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/trading">Trading</a></h3>
+      <p>Active software project — explore the repository for source code and implementation details.</p>
+      <p><b>Stack:</b> Multiple<br><sub><a href="https://github.com/DilumTharinda/trading">Repository</a> &middot; Updated Dec 2026</sub></p>
+    </td>
+    <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/globe.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/Portfolio-Web">Portfolio Web</a></h3>
       <p>A full-stack engineering portfolio and single-owner Admin CMS built with React 19, Vite, TailwindCSS v4, Framer Motion, Three.js, Express, tRPC v11...</p>
       <p><b>Stack:</b> TypeScript, CSS, JavaScript, HTML<br><sub><a href="https://github.com/DilumTharinda/Portfolio-Web">Repository</a> &middot; <a href="https://dilumtharinda.tech/">Live Demo</a> &middot; Updated Dec 2026</sub></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/folder-git-2.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/gpa-tracker">Gpa Tracker</a></h3>
       <p>[](https://github.com/DilumTharinda/gpa-tracker/actions/workflows/ci-deploy.yml)</p>
       <p><b>Stack:</b> Python, TypeScript, CSS, HTML<br><sub><a href="https://github.com/DilumTharinda/gpa-tracker">Repository</a> &middot; Updated Dec 2026</sub></p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/shield-check.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/GuardianCircle">GuardianCircle</a></h3>
       <p>An Integrated Personal Safety, Location Tracking, and Lost &amp; Found Mobile Platform</p>
       <p><b>Stack:</b> JavaScript, CSS, HTML<br><sub><a href="https://github.com/DilumTharinda/GuardianCircle">Repository</a> &middot; Updated Nov 2026</sub></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/quickbite_app">Quickbite App</a></h3>
       <p>Active TypeScript project — explore the repository for source code and implementation details.</p>
       <p><b>Stack:</b> TypeScript<br><sub><a href="https://github.com/DilumTharinda/quickbite_app">Repository</a> &middot; Updated Sep 2026</sub></p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/calendar.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/eventhub-mobile">Eventhub Mobile</a></h3>
       <p>EventHub is a cross-platform mobile application that allows users to discover, book, and manage events. Built with React Native and Expo, it provides a...</p>
       <p><b>Stack:</b> TypeScript<br><sub><a href="https://github.com/DilumTharinda/eventhub-mobile">Repository</a> &middot; Updated Sep 2026</sub></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><img src="https://api.iconify.design/lucide/container.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/container-lab">Container Lab</a></h3>
-      <p>Active Dockerfile, JavaScript project — explore the repository for source code and implementation details.</p>
-      <p><b>Stack:</b> Dockerfile, JavaScript<br><sub><a href="https://github.com/DilumTharinda/container-lab">Repository</a> &middot; Updated Sep 2026</sub></p>
     </td>
   </tr>
 </table>
