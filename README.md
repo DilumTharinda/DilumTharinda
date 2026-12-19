@@ -28,7 +28,7 @@
     <td width="45%" valign="top" align="center">
       <h2><img src="https://api.iconify.design/lucide/layers.svg?color=%2338ef7d" width="22" height="22" alt="" /> Tech Stack</h2>
       <!-- TECHSTACK:START -->
-      <img src="https://skillicons.dev/icons?i=aws,gcp,kubernetes,docker,linux,bash,githubactions,js,ts,java,python,css,cpp,c,html,kotlin,react,django&perline=6" alt="Tech Stack" />
+      <img src="https://skillicons.dev/icons?i=aws,gcp,kubernetes,docker,linux,bash,githubactions,ts,js,java,python,css,cpp,c,html,kotlin,react,django&perline=6" alt="Tech Stack" />
       <!-- TECHSTACK:END -->
     </td>
   </tr>
@@ -44,7 +44,7 @@
     <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/book-open.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/candlemind">Candlemind</a></h3>
       <p>AI-assisted crypto &amp; market analysis platform combining live charting, multi-agent trade setups, plain-English explanations, and trading education.</p>
-      <p><b>Stack:</b> TypeScript, JavaScript, HTML, CSS<br><sub><a href="https://github.com/DilumTharinda/candlemind">Repository</a> &middot; Updated Dec 2026</sub></p>
+      <p><b>Stack:</b> TypeScript, PLpgSQL, CSS, JavaScript<br><sub><a href="https://github.com/DilumTharinda/candlemind">Repository</a> &middot; Updated Dec 2026</sub></p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/globe.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/Portfolio-Web">Portfolio Web</a></h3>
