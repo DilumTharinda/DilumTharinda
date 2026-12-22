@@ -28,7 +28,7 @@
     <td width="45%" valign="top" align="center">
       <h2><img src="https://api.iconify.design/lucide/layers.svg?color=%2338ef7d" width="22" height="22" alt="" /> Tech Stack</h2>
       <!-- TECHSTACK:START -->
-      <img src="https://skillicons.dev/icons?i=aws,gcp,kubernetes,docker,linux,bash,githubactions,ts,js,java,python,css,cpp,c,html,kotlin,react,django&perline=6" alt="Tech Stack" />
+      <img src="https://skillicons.dev/icons?i=aws,gcp,kubernetes,docker,linux,bash,githubactions,ts,js,java,css,python,cpp,c,html,kotlin,react,django&perline=6" alt="Tech Stack" />
       <!-- TECHSTACK:END -->
     </td>
   </tr>
