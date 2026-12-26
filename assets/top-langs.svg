@@ -9,47 +9,47 @@
     <clipPath id="progress-clip"><rect x="0" y="0" width="300" height="8" rx="4" /></clipPath>
   </defs>
   <g transform="translate(25, 55)" clip-path="url(#progress-clip)">
-      <rect x="0.00" y="0" width="178.63" height="8" fill="#3178c6" />
-      <rect x="178.63" y="0" width="88.07" height="8" fill="#f1e05a" />
-      <rect x="266.70" y="0" width="9.78" height="8" fill="#b07219" />
-      <rect x="276.47" y="0" width="8.33" height="8" fill="#663399" />
-      <rect x="284.80" y="0" width="8.18" height="8" fill="#3572A5" />
-      <rect x="292.98" y="0" width="4.04" height="8" fill="#f34b7d" />
-      <rect x="297.02" y="0" width="1.49" height="8" fill="#555555" />
-      <rect x="298.51" y="0" width="1.49" height="8" fill="#e34c26" />
+      <rect x="0.00" y="0" width="186.65" height="8" fill="#3178c6" />
+      <rect x="186.65" y="0" width="82.21" height="8" fill="#f1e05a" />
+      <rect x="268.85" y="0" width="9.13" height="8" fill="#b07219" />
+      <rect x="277.98" y="0" width="7.83" height="8" fill="#663399" />
+      <rect x="285.81" y="0" width="7.64" height="8" fill="#3572A5" />
+      <rect x="293.45" y="0" width="3.77" height="8" fill="#f34b7d" />
+      <rect x="297.22" y="0" width="1.39" height="8" fill="#555555" />
+      <rect x="298.61" y="0" width="1.39" height="8" fill="#e34c26" />
   </g>
   <g>
     <g transform="translate(25, 88)">
       <circle cx="5" cy="-4" r="5" fill="#3178c6" />
-      <text x="16" y="0" class="lang-name">TypeScript 59.54%</text>
+      <text x="16" y="0" class="lang-name">TypeScript 62.22%</text>
     </g>
     <g transform="translate(25, 113)">
       <circle cx="5" cy="-4" r="5" fill="#f1e05a" />
-      <text x="16" y="0" class="lang-name">JavaScript 29.36%</text>
+      <text x="16" y="0" class="lang-name">JavaScript 27.40%</text>
     </g>
     <g transform="translate(25, 138)">
       <circle cx="5" cy="-4" r="5" fill="#b07219" />
-      <text x="16" y="0" class="lang-name">Java 3.26%</text>
+      <text x="16" y="0" class="lang-name">Java 3.04%</text>
     </g>
     <g transform="translate(25, 163)">
       <circle cx="5" cy="-4" r="5" fill="#663399" />
-      <text x="16" y="0" class="lang-name">CSS 2.78%</text>
+      <text x="16" y="0" class="lang-name">CSS 2.61%</text>
     </g>
     <g transform="translate(180, 88)">
       <circle cx="5" cy="-4" r="5" fill="#3572A5" />
-      <text x="16" y="0" class="lang-name">Python 2.73%</text>
+      <text x="16" y="0" class="lang-name">Python 2.55%</text>
     </g>
     <g transform="translate(180, 113)">
       <circle cx="5" cy="-4" r="5" fill="#f34b7d" />
-      <text x="16" y="0" class="lang-name">C++ 1.35%</text>
+      <text x="16" y="0" class="lang-name">C++ 1.26%</text>
     </g>
     <g transform="translate(180, 138)">
       <circle cx="5" cy="-4" r="5" fill="#555555" />
-      <text x="16" y="0" class="lang-name">C 0.50%</text>
+      <text x="16" y="0" class="lang-name">C 0.46%</text>
     </g>
     <g transform="translate(180, 163)">
       <circle cx="5" cy="-4" r="5" fill="#e34c26" />
-      <text x="16" y="0" class="lang-name">HTML 0.50%</text>
+      <text x="16" y="0" class="lang-name">HTML 0.46%</text>
     </g>
   </g>
 </svg>

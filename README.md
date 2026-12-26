@@ -42,21 +42,21 @@
 <table align="center" width="100%">
   <tr>
     <td width="50%" valign="top">
-      <h3><img src="https://api.iconify.design/lucide/book-open.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/candlemind">Candlemind</a></h3>
-      <p>AI-assisted crypto &amp; market analysis platform combining live charting, multi-agent trade setups, plain-English explanations, and trading education.</p>
-      <p><b>Stack:</b> TypeScript, PLpgSQL, CSS, JavaScript<br><sub><a href="https://github.com/DilumTharinda/candlemind">Repository</a> &middot; Updated Dec 2026</sub></p>
-    </td>
-    <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/globe.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/Portfolio-Web">Portfolio Web</a></h3>
       <p>[](https://dilumtharinda.tech/)</p>
       <p><b>Stack:</b> TypeScript, CSS, JavaScript, HTML<br><sub><a href="https://github.com/DilumTharinda/Portfolio-Web">Repository</a> &middot; <a href="https://dilumtharinda.tech/">Live Demo</a> &middot; Updated Dec 2026</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="https://api.iconify.design/lucide/book-open.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/candlemind">Candlemind</a></h3>
+      <p>AI-assisted crypto &amp; market analysis platform combining live charting, multi-agent trade setups, plain-English explanations, and trading education.</p>
+      <p><b>Stack:</b> TypeScript, PLpgSQL, CSS, JavaScript<br><sub><a href="https://github.com/DilumTharinda/candlemind">Repository</a> &middot; <a href="https://candlemind.official-web-site.workers.dev/">Live Demo</a> &middot; Updated Dec 2026</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/folder-git-2.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/gpa-tracker">Gpa Tracker</a></h3>
       <p>[](https://github.com/DilumTharinda/gpa-tracker/actions/workflows/ci-deploy.yml)</p>
-      <p><b>Stack:</b> Python, TypeScript, CSS, HTML<br><sub><a href="https://github.com/DilumTharinda/gpa-tracker">Repository</a> &middot; Updated Dec 2026</sub></p>
+      <p><b>Stack:</b> Python, TypeScript, CSS, HTML<br><sub><a href="https://github.com/DilumTharinda/gpa-tracker">Repository</a> &middot; <a href="https://gpa-tracker.official-web-site.workers.dev/">Live Demo</a> &middot; Updated Dec 2026</sub></p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="https://api.iconify.design/lucide/shield-check.svg?color=%2338ef7d" width="18" height="18" alt="" /> <a href="https://github.com/DilumTharinda/GuardianCircle">GuardianCircle</a></h3>
